@@ -10,6 +10,12 @@ struct AccountsView: View {
         @Bindable var store = store
         NavigationStack {
             ScrollView {
+                // The status sits under the title, not in the toolbar: since iOS 26 a leading
+                // toolbar item is drawn as a small round glass button, which cut "Connected" to "C".
+                ConnectionPill()
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.horizontal, 16)
+                    .padding(.top, 4)
                 if store.accounts.isEmpty {
                     emptyState
                 } else {
@@ -18,14 +24,15 @@ struct AccountsView: View {
                             AccountCard(account: account, image: store.images[account.id])
                         }
                     }
-                    .padding(16)
+                    .padding(.horizontal, 16)
+                    .padding(.top, 12)
+                    .padding(.bottom, 16)
                 }
             }
             .refreshable { await store.refresh() }
             .background(Theme.page.ignoresSafeArea())
             .navigationTitle(store.pc?.name ?? "Dockie")
             .toolbar {
-                ToolbarItem(placement: .topBarLeading) { ConnectionPill() }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button { showSettings = true } label: { Image(systemName: "gearshape") }
                         .accessibilityLabel("Settings")
@@ -52,23 +59,30 @@ struct AccountsView: View {
             }
         }
         .frame(maxWidth: .infinity)
-        .padding(.top, 120)
+        .padding(.top, 96)
         .padding(.horizontal, 32)
     }
 }
 
 private struct ConnectionPill: View {
     @Environment(RemoteStore.self) private var store
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         HStack(spacing: 6) {
             Circle().fill(store.isConnected ? Theme.live : Theme.offline).frame(width: 8, height: 8)
-            Text(store.statusText).font(.footnote.weight(.semibold))
+            Text(store.statusText)
+                .font(.footnote.weight(.semibold))
+                .lineLimit(1)
+                .contentTransition(.opacity)
         }
+        .fixedSize()
         .padding(.horizontal, 10).padding(.vertical, 5)
         .background(Theme.raised, in: Capsule())
         .overlay(Capsule().strokeBorder(Theme.border))
+        .animation(reduceMotion ? nil : Theme.easeOut, value: store.statusText)
         .accessibilityElement(children: .combine)
+        .accessibilityLabel("Connection: \(store.statusText)")
     }
 }
 
