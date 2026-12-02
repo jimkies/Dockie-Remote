@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(git status*)",
+      "Bash(git diff*)",
+      "Bash(git log*)",
+      "Bash(git show*)",
+      "Bash(git branch*)",
+      "Bash(git fetch*)",
+      "Bash(git pull*)",
+      "Bash(git checkout -b claude/*)",
+      "Bash(git checkout claude/*)",
+      "Bash(git switch -c claude/*)",
+      "Bash(git switch claude/*)",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(git merge --no-edit FETCH_HEAD)",
+      "Bash(git push -u origin claude/*)",
+      "Bash(git push origin claude/*)",
+      "Bash(gh pr create *)",
+      "Bash(gh pr view*)",
+      "Bash(gh pr list*)",
+      "Bash(gh pr checks*)",
+      "Bash(gh pr diff*)",
+      "Bash(gh api repos/jimkies/Dockie-Remote/pulls*)",
+      "Bash(gh api repos/jimkies/Dockie-Remote/issues/*)",
+      "Bash(gh api repos/jimkies/Dockie-Remote/commits/*)",
+      "Bash(gh api repos/jimkies/Dockie-Remote/actions/*)"
+    ],
+    "deny": [
+      "Bash(git push --force*)",
+      "Bash(git push -f*)",
+      "Bash(git push * --force*)",
+      "Bash(git push * -f*)",
+      "Bash(git push * main*)",
+      "Bash(git push origin HEAD:main*)",
+      "Bash(gh pr merge*)",
+      "Bash(gh pr close*)",
+      "Bash(git reset --hard*)",
+      "Bash(gh api *pulls/*/merge*)",
+      "Bash(gh api *auto_merge*)"
+    ]
+  },
+  "attribution": {
+    "commit": "",
+    "pr": "",
+    "sessionUrl": false
+  }
+}
