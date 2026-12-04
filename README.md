@@ -21,10 +21,9 @@ Run `xcodegen generate` again whenever you pull changes that add or remove files
 ## Build and install with a free Apple ID
 
 1. In Xcode, go to Settings > Accounts and add your Apple ID.
-2. Select the DockieRemote target, open Signing & Capabilities, and choose your Personal Team.
-3. Change the bundle identifier from `com.example.dockie.remote` to something unique, like `com.yourname.dockie.remote`. A free team can't use an identifier someone else has registered.
-4. Plug in your iPhone, unlock it, and pick it as the run destination. Turn on Developer Mode on the phone if asked (Settings > Privacy & Security > Developer Mode, then restart).
-5. Press Run. The first time, the phone will refuse to open the app. Go to Settings > General > VPN & Device Management, tap your Apple ID, and tap Trust.
+2. Signing is set in `project.yml` (team `54657MTZG2`, automatic signing, bundle ID `com.jimmyyau.dockie.remote`), so `xcodegen generate` keeps it. If you build with a different Apple ID, change `DEVELOPMENT_TEAM` and both `PRODUCT_BUNDLE_IDENTIFIER` values there, then regenerate. A free team can't use an identifier someone else has registered.
+3. Plug in your iPhone, unlock it, and pick it as the run destination. Turn on Developer Mode on the phone if asked (Settings > Privacy & Security > Developer Mode, then restart).
+4. Press Run. The first time, the phone will refuse to open the app. Go to Settings > General > VPN & Device Management, tap your Apple ID, and tap Trust.
 
 Apps signed by a free Apple ID stop opening after 7 days. When that happens, plug the phone in and press Run again in Xcode. Your pairing is kept in the Keychain, so you won't need to pair again.
 
